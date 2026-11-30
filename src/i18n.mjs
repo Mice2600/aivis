@@ -320,3 +320,32 @@ export const scenes = {
     en: 'On your left, one step away: a lamp post. After it the path goes straight on.',
   },
 };
+
+// Update (web app for iPhone, demo mode, live walking companion). Replaces the older sentences above.
+const UPD = {
+  uz: {
+    walk_text: "Telefonni ko'krak cho'ntagiga yoki bo'yinga osing va bir marta «Boshlash»ni bosing. AIVIS jonli rejimda rasmlarni ketma-ket oladi, Claude esa xavf qidiradi: ochiq quduq, yo'l, mashinalar, svetofor. Yo'l ochiq bo'lsa — jim. Xavf bo'lsa — qisqa ogohlantirish va tebranish. Ekran o'chib qolmaydi.",
+    walk_live: 'Jonli', walk_rate_live: "Jonli: daqiqasiga taxminan 15–20 ta rasm",
+    walk_s2_d: "ochiq quduq, yo'l, mashina, svetofor",
+    app_text: "Bu AIVIS'ning o'zi, brauzer uchun yig'ilgan. Kalitsiz demo rejimida ishlaydi: namuna rasmlar va oldindan yozilgan javoblar. O'z Claude kalitingizni Sozlamalarga kiritsangiz (u faqat brauzeringizda saqlanadi), haqiqiy kamera ishlaydi.",
+    app_ios: "iPhone'da: havolani Safari'da oching, «Ulashish» → «Bosh ekranga qo'shish». AIVIS ilova kabi ochiladi.",
+    no2: "Google Play va App Store'da yo'q (iPhone uchun hozircha veb-ilova)",
+  },
+  ru: {
+    walk_text: 'Положите телефон в нагрудный карман или повесьте на шею и один раз нажмите «Начать». AIVIS вживую делает снимки один за другим, а Claude ищет опасность: открытый люк, проезжую часть, машины, светофор. Путь свободен — тишина. Есть опасность — короткое предупреждение и вибрация. Экран не гаснет.',
+    walk_live: 'Вживую', walk_rate_live: 'Вживую: примерно 15–20 снимков в минуту',
+    walk_s2_d: 'открытый люк, дорога, машина, светофор',
+    app_text: 'Это сам AIVIS, собранный для браузера. Без ключа работает демо-режим: примеры картинок и заранее написанные ответы. С вашим ключом Claude (вводится в настройках и хранится только в браузере) работает настоящая камера.',
+    app_ios: 'На iPhone: откройте ссылку в Safari, «Поделиться» → «На экран „Домой“». AIVIS откроется как приложение.',
+    no2: 'Нет в Google Play и App Store (для iPhone пока веб-версия)',
+  },
+  en: {
+    walk_text: 'Put the phone in a chest pocket or on a neck strap and press Start once. In live mode AIVIS takes pictures one after another and Claude looks for dangers: an open manhole, the road, cars, a traffic light. If the way is clear, it stays quiet. If there is a danger: a short warning and a vibration. The screen stays on.',
+    walk_live: 'Live', walk_rate_live: 'Live: about 15–20 pictures a minute',
+    walk_s2_d: 'open manhole, road, car, traffic light',
+    app_text: 'This is AIVIS itself, built for the browser. Without a key it runs in demo mode: sample pictures with answers written in advance. With your own Claude key (entered in Settings, kept only in your browser) it uses the real camera.',
+    app_ios: 'On iPhone: open the link in Safari, then Share → Add to Home Screen. AIVIS opens like an app.',
+    no2: 'Not in Google Play or the App Store (for iPhone there is a web version for now)',
+  },
+};
+for (const l of langs) Object.assign(T[l], UPD[l]);

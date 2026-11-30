@@ -39,7 +39,10 @@ photos were made with AI (said in the footer). The app screens themselves are re
 
 ## The live demo
 
-`public/demo/` is the real AIVIS app built for the web (no example answers inside). Visitors can use Hear and Speak
+`public/app/` is the real AIVIS app built for the web (`flutter build web --base-href /aivis/app/` in E:\Programs\aivis,
+then copied without the `canvaskit` folder, which loads from Google's CDN). It is also the iPhone version: Safari,
+Share, Add to Home Screen. Without a key it runs in its demo mode (sample pictures, answers written in advance).
+Older notes: visitors can use Hear and Speak
 without a key; the vision modes need their own Claude key, which stays in their browser. Built from a scratch copy of
 the app with one extra header that Anthropic requires for calls from a web page; the app project itself was not changed.
 

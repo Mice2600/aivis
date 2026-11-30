@@ -29,7 +29,7 @@ export function page(lang) {
   const c = site.contact, hasContact = c.email || c.phone || c.telegram;
   const client = {
     lang, base: B,
-    t: Object.fromEntries(['eyes_btn', 'eyes_open', 'hear_start', 'hear_stop', 'hear_nosupport', 'walk_rate', 'walk_feel_off', 'tb_listen', 'tb_stop'].map((k) => [k, t[k]])),
+    t: Object.fromEntries(['eyes_btn', 'eyes_open', 'hear_start', 'hear_stop', 'hear_nosupport', 'walk_rate', 'walk_rate_live', 'walk_feel_off', 'tb_listen', 'tb_stop'].map((k) => [k, t[k]])),
     scenes: Object.fromEntries(Object.entries(scenes).map(([k, v]) => [k, v[lang]])),
     speechLang: { uz: 'uz-UZ', ru: 'ru-RU', en: 'en-US' }[lang],
   };
@@ -145,7 +145,7 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}${l =
       <p class="lead">${t.walk_text}</p>
       <div class="interval" role="radiogroup" aria-label="${esc(t.walk_every)}">
         <span>${t.walk_every}</span>
-        ${[5, 8, 12, 20].map((n) => `<button role="radio" aria-checked="${n === 8}" data-sec="${n}">${t.walk_sec.replace('{n}', n)}</button>`).join('')}
+        ${[0, 5, 8, 12, 20].map((n) => `<button role="radio" aria-checked="${n === 0}" data-sec="${n}">${n === 0 ? t.walk_live : t.walk_sec.replace('{n}', n)}</button>`).join('')}
       </div>
       <p class="rate" id="walkRate" aria-live="polite"></p>
       <ol class="flow">
@@ -186,7 +186,8 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}${l =
       <div>
         <h3>${t.app_title}</h3>
         <p>${t.app_text}</p>
-        <a class="btn btn-line sm" href="${B}demo/?lang=${lang}" target="_blank" rel="noopener">${t.app_open} ↗</a>
+        <a class="btn btn-line sm" href="${B}app/?lang=${lang}" target="_blank" rel="noopener">${t.app_open} ↗</a>
+        <p class="fine">📱 ${t.app_ios}</p>
       </div>
       <div class="phone live" id="appPhone"><div class="phone-body"><div class="phone-screen">
         <img src="${shot('home', lang)}" alt="" loading="lazy">

@@ -58,7 +58,7 @@ export async function deck(lang) {
     // 7 walking companion
     `<section class="slide night walk pad"><img class="bg dim" src="${img('hero.jpg')}" alt=""><div class="shade-l"></div>
       <div class="row2"><div class="col"><p class="kicker">${t.walk_kicker}</p><h2>${t.walk_title}</h2><p class="lead">${t.walk_text}</p>
-        <div class="every"><b>${t.walk_every}</b>${[5, 8, 12, 20].map((n) => `<span${n === 8 ? ' class="on"' : ''}>${t.walk_sec.replace('{n}', n)}</span>`).join('')}</div>
+        <div class="every"><b>${t.walk_every}</b>${[0, 5, 8, 12, 20].map((n) => `<span${n === 0 ? ' class="on"' : ''}>${n === 0 ? t.walk_live : t.walk_sec.replace('{n}', n)}</span>`).join('')}</div>
         <ol class="flow"><li><b>1 · ${t.walk_s1}</b><span>${t.walk_s1_d}</span></li><li><b>2 · ${t.walk_s2}</b><span>${t.walk_s2_d}</span></li><li><b>3 · ${t.walk_s3}</b><span>${t.walk_s3_d}</span></li></ol></div>
       <div class="walk-art"><figure class="photo street"><img src="${img('scene/street.jpg')}" alt=""></figure>${ph(app('guard'), 'over')}</div></div>${foot(7)}</section>`,
     // 8 hear and speak

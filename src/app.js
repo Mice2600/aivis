@@ -153,7 +153,8 @@
   const setRate = (b) => {
     radios.forEach((x) => { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; });
     const n = nf.format(60 / +b.dataset.sec);
-    walkRate.textContent = t.walk_rate.replace('{n}', AV.lang === 'uz' ? n.replace('.', ',') : n); // Uzbek writes 7,5
+    // 0 = live: a new picture as soon as the last answer is back
+    walkRate.textContent = +b.dataset.sec === 0 ? t.walk_rate_live : t.walk_rate.replace('{n}', AV.lang === 'uz' ? n.replace('.', ',') : n); // Uzbek writes 7,5
   };
   radios.forEach((b) => {
     b.addEventListener('click', () => setRate(b));
@@ -248,7 +249,7 @@
   appPlay.addEventListener('click', () => {
     const screen = appPlay.parentElement;
     const f = document.createElement('iframe');
-    f.src = `${AV.base}demo/?lang=${AV.lang}`;
+    f.src = `${AV.base}app/?lang=${AV.lang}`;
     f.title = 'AIVIS';
     f.allow = 'camera; microphone; autoplay';
     $('img', screen)?.remove();
