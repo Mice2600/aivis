@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIVIS — AI as your eyes, ears and voice</title>
+<meta name="description" content="An Android app for blind, deaf and speech-impaired people: the camera says what it sees, speech becomes text, typed text is spoken aloud.">
+<link rel="canonical" href="https://mice2600.github.io/aivis/en/">
+<link rel="alternate" hreflang="uz" href="https://mice2600.github.io/aivis/">
+<link rel="alternate" hreflang="ru" href="https://mice2600.github.io/aivis/ru/">
+<link rel="alternate" hreflang="en" href="https://mice2600.github.io/aivis/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AIVIS — AI as your eyes, ears and voice">
+<meta property="og:description" content="An Android app for blind, deaf and speech-impaired people: the camera says what it sees, speech becomes text, typed text is spoken aloud.">
+<meta property="og:image" content="https://mice2600.github.io/aivis/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070B17">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23070B17'/><path d='M14 50s14-24 36-24 36 24 36 24-14 24-36 24S14 50 14 50z' fill='none' stroke='%2338BDF8' stroke-width='7'/><circle cx='50' cy='50' r='11' fill='%23FFE600'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Golos+Text:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aivis/style.css">
+<script>try{var s=localStorage,h=document.documentElement;h.dataset.size=s.getItem('av-size')||0;if(s.getItem('av-hc')==='1')h.classList.add('hc')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="AIVIS"><span class="logo-eye" aria-hidden="true"><i></i></span>AIVIS</a>
+  <nav class="nav-links" aria-label="AIVIS">
+    <a href="#modes">See</a><a href="#try">Try it</a><a href="#status">Status</a><a href="#downloads">PDF</a>
+  </nav>
+  <div class="tools" role="group" aria-label="Text size">
+    <button class="tool" id="sizeBtn" aria-label="Text size" title="Text size"><span aria-hidden="true">A<sup>+</sup></span></button>
+    <button class="tool" id="hcBtn" aria-pressed="false" aria-label="High contrast" title="High contrast"><span aria-hidden="true" class="hc-dot"></span></button>
+    <button class="tool" id="listenBtn" aria-pressed="false" aria-label="Read this page aloud" title="Read this page aloud"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM19 11a7 7 0 0 1-14 0M12 18v3"/></svg></button>
+    <span class="langs"><a href="/aivis/"  lang="uz" title="O'zbek">UZ</a><a href="/aivis/ru/"  lang="ru" title="Русский">RU</a><a href="/aivis/en/" class="on" aria-current="page" lang="en" title="English">EN</a></span>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" data-read>
+  <picture class="hero-bg"><source media="(max-width: 760px)" srcset="/aivis/img/hero-m.jpg"><img src="/aivis/img/hero.jpg" alt="" fetchpriority="high"></picture>
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <p class="kicker">AI Vision for Independence & Support</p>
+    <h1>Artificial intelligence as <em>your eyes, ears and voice.</em></h1>
+    <p class="lead">AIVIS is one phone app. For a blind person, the camera says what it sees; for a deaf person, speech becomes large text; for someone who cannot speak, the phone says what they type.</p>
+    <div class="cta-row">
+      <a class="btn btn-main" href="#try">Try it in your browser</a>
+      <a class="btn btn-line" href="/aivis/downloads/aivis-en.pdf" download>Presentation (PDF)</a>
+    </div>
+    <p class="chip"><i aria-hidden="true"></i>Android · prototype · in testing</p>
+  </div>
+</section>
+
+<section class="eyes" id="eyes" data-read>
+  <div class="wrap two">
+    <div>
+      <p class="kicker">For one moment</p>
+      <h2>Close your eyes.</h2>
+      <p class="lead">This is every day for a blind person. Press the button: the picture goes dark and you only hear the AIVIS answer.</p>
+      <div class="scene-tabs" role="tablist" aria-label="Close your eyes.">
+        <button role="tab" aria-selected="true" data-scene="bazaar">Bazaar</button><button role="tab" aria-selected="false" data-scene="label">Medicine</button><button role="tab" aria-selected="false" data-scene="table">Table</button><button role="tab" aria-selected="false" data-scene="street">Street</button>
+      </div>
+      <button class="btn btn-main" id="eyesBtn" aria-pressed="false">Close my eyes</button>
+      <p class="fine">This is an example answer: we wrote it to show how it sounds. In the app, Claude gives a fresh answer every time.</p>
+    </div>
+    <div class="eyes-stage" id="eyesStage">
+      <img id="sceneImg" src="/aivis/img/scene/bazaar.jpg" alt="">
+      <div class="eyes-dark" aria-hidden="true"></div>
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="eyes-answer" id="sceneText" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="who" id="who" data-read>
+  <div class="wrap">
+    <p class="kicker">Who it is for</p>
+    <h2>Three different barriers. One app.</h2>
+    <div class="who-grid">
+      <article class="who-card"><img src="/aivis/img/read.jpg" alt="" loading="lazy"><div><span class="tag see"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>See</span><h3>People who cannot see</h3><p>The camera says out loud what it sees: surroundings, text, the answer to a question, where something is, dangers ahead.</p></div></article>
+      <article class="who-card"><img src="/aivis/img/hear.jpg" alt="" loading="lazy"><div><span class="tag hear"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6 6 0 1 1 12 0c0 6-6 6-6 10a3 3 0 0 1-6 0M9 9a3 3 0 0 1 6 0c0 2-3 2.5-3 4.5"/></svg>Hear</span><h3>People who cannot hear</h3><p>The other person talks; their words appear on screen in large text. A reply can be typed and spoken.</p></div></article>
+      <article class="who-card"><img src="/aivis/img/speak.jpg" alt="" loading="lazy"><div><span class="tag speak"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM19 11a7 7 0 0 1-14 0M12 18v3"/></svg>Speak</span><h3>People who cannot speak</h3><p>Type or tap a ready phrase: the phone says it out loud or shows it in huge letters.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="modes" id="modes" data-read>
+  <div class="wrap two">
+    <div>
+      <p class="kicker">Seven modes</p>
+      <h2>A mode for every situation.</h2>
+      <div class="mode-list" role="tablist" aria-label="Seven modes">
+        <button role="tab" class="mode m-describe" aria-selected="true" data-mode="describe"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>See</b><small>Describes the surroundings: most important first, with directions: ahead, left, right, near, far.</small></span></button>
+        <button role="tab" class="mode m-read" aria-selected="false" data-mode="read"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span><span><b>Read</b><small>Reads text on documents, medicine boxes and signs, in its own language. If text is cut off, it says how to move the phone.</small></span></button>
+        <button role="tab" class="mode m-ask" aria-selected="false" data-mode="ask"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 21l1.8-5.4A8 8 0 1 1 21 12z"/></svg></span><span><b>Ask</b><small>Ask about what the camera sees, by typing or by voice. The answer comes as soon as you finish.</small></span></button>
+        <button role="tab" class="mode m-find" aria-selected="false" data-mode="find"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span><b>Find</b><small>Say what you are looking for: keys, a tea bowl, glasses. AIVIS says where it is, or where to point next.</small></span></button>
+        <button role="tab" class="mode m-guard" aria-selected="false" data-mode="guard"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="m9 21 2-6 3 3v3M7 12l2-4 4 1 2 3 3 1M10 15l1-7"/></svg></span><span><b>Walking companion</b><small>Phone on the chest, camera forward. Every few seconds it checks the way and, if there is a danger, speaks and vibrates twice.</small></span></button>
+        <button role="tab" class="mode m-hear" aria-selected="false" data-mode="hear"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6 6 0 1 1 12 0c0 6-6 6-6 10a3 3 0 0 1-6 0M9 9a3 3 0 0 1 6 0c0 2-3 2.5-3 4.5"/></svg></span><span><b>Hear</b><small>Live captions: speech appears on screen in large letters, and the app keeps listening until you stop it.</small></span></button>
+        <button role="tab" class="mode m-speak" aria-selected="false" data-mode="speak"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM19 11a7 7 0 0 1-14 0M12 18v3"/></svg></span><span><b>Speak</b><small>Says what you type out loud. 12 ready phrases and a large-text screen.</small></span></button>
+      </div>
+      <p class="fine">The screens are from the app itself. The answers on them are examples.</p>
+    </div>
+    <div class="mode-phone" id="modePhone">
+      <div data-mode="describe" class="phone mp on"><div class="phone-body"><div class="phone-screen"><img src="/aivis/img/app/describe-en.webp" alt="See" loading="lazy" width="780" height="1824"></div><i class="island"></i><i class="sb"><b>9:41</b><u></u></i><i class="homebar"></i></div></div><div data-mode="read" class="phone mp"><div class="phone-body"><div class="phone-screen"><img src="/aivis/img/app/read-en.webp" alt="Read" loading="lazy" width="780" height="1824"></div><i class="island"></i><i class="sb"><b>9:41</b><u></u></i><i class="homebar"></i></div></div><div data-mode="ask" class="phone mp"><div class="phone-body"><div class="phone-screen"><img src="/aivis/img/app/ask-en.webp" alt="Ask" loading="lazy" width="780" height="1824"></div><i class="island"></i><i class="sb"><b>9:41</b><u></u></i><i class="homebar"></i></div></div><div data-mode="find" class="phone mp"><div class="phone-body"><div class="phone-screen"><img src="/aivis/img/app/find-en.webp" alt="Find" loading="lazy" width="780" height="1824"></div><i class="island"></i><i class="sb"><b>9:41</b><u></u></i><i class="homebar"></i></div></div><div data-mode="guard" class="phone mp"><div class="phone-body"><div class="phone-screen"><img src="/aivis/img/app/guard-en.webp" alt="Walking companion" loading="lazy" width="780" height="1824"></div><i class="island"></i><i class="sb"><b>9:41</b><u></u></i><i class="homebar"></i></div></div><div data-mode="hear" class="phone mp"><div class="phone-body"><div class="phone-screen"><img src="/aivis/img/app/hear-en.webp" alt="Hear" loading="lazy" width="780" height="1824"></div><i class="island"></i><i class="sb"><b>9:41</b><u></u></i><i class="homebar"></i></div></div><div data-mode="speak" class="phone mp"><div class="phone-body"><div class="phone-screen"><img src="/aivis/img/app/speak-en.webp" alt="Speak" loading="lazy" width="780" height="1824"></div><i class="island"></i><i class="sb"><b>9:41</b><u></u></i><i class="homebar"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="walk" id="walk" data-read>
+  <img class="walk-bg" src="/aivis/img/hero.jpg" alt="" loading="lazy">
+  <div class="walk-shade"></div>
+  <div class="wrap two">
+    <div>
+      <p class="kicker">Walking companion</p>
+      <h2>The phone looks ahead. You keep walking.</h2>
+      <p class="lead">Put the phone in a chest pocket or on a neck strap and press Start once. In live mode AIVIS takes pictures one after another and Claude looks for dangers: an open manhole, the road, cars, a traffic light. If the way is clear, it stays quiet. If there is a danger: a short warning and a vibration. The screen stays on.</p>
+      <div class="interval" role="radiogroup" aria-label="Check interval">
+        <span>Check interval</span>
+        <button role="radio" aria-checked="true" data-sec="0">Live</button><button role="radio" aria-checked="false" data-sec="5">5 s</button><button role="radio" aria-checked="false" data-sec="8">8 s</button><button role="radio" aria-checked="false" data-sec="12">12 s</button><button role="radio" aria-checked="false" data-sec="20">20 s</button>
+      </div>
+      <p class="rate" id="walkRate" aria-live="polite"></p>
+      <ol class="flow">
+        <li><b>1 · Picture</b><span>720p, just this moment</span></li>
+        <li><b>2 · Claude looks</b><span>open manhole, road, car, traffic light</span></li>
+        <li><b>3 · Warning</b><span>"On your left, one step away: a lamp post."</span></li>
+      </ol>
+      <button class="btn btn-line sm" id="buzzBtn">Feel the vibration (on a phone)</button>
+    </div>
+    <div class="walk-phone"><div class="phone big"><div class="phone-body"><div class="phone-screen"><img src="/aivis/img/app/guard-en.webp" alt="Walking companion" loading="lazy" width="780" height="1824"></div><i class="island"></i><i class="sb"><b>9:41</b><u></u></i><i class="homebar"></i></div></div><div class="pulse" id="pulse" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section class="try" id="try" data-read>
+  <div class="wrap">
+    <p class="kicker">Try it now</p>
+    <h2>Two modes work right here in the browser.</h2>
+    <p class="lead">Hear and Speak need no key. Try them in Chrome or Edge.</p>
+    <div class="try-grid">
+      <div class="panel">
+        <h3><span class="mi hear"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6 6 0 1 1 12 0c0 6-6 6-6 10a3 3 0 0 1-6 0M9 9a3 3 0 0 1 6 0c0 2-3 2.5-3 4.5"/></svg></span>Hear</h3>
+        <div class="captions" id="captions" aria-live="polite"><p class="ph">Allow the microphone and speak — the words appear here.</p></div>
+        <button class="btn btn-main hearbtn" id="hearBtn" aria-pressed="false">Start listening</button>
+      </div>
+      <div class="panel">
+        <h3><span class="mi speak"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM19 11a7 7 0 0 1-14 0M12 18v3"/></svg></span>Speak</h3>
+        <label class="sr" for="speakText">Speak</label>
+        <textarea id="speakText" rows="3" placeholder="Type what you want to say..."></textarea>
+        <div class="phrases"><button data-ph>Hello!</button><button data-ph>Thank you!</button><button data-ph>I cannot speak, but I can hear you.</button><button data-ph>Please write it down.</button></div>
+        <div class="row2">
+          <button class="btn btn-main speakbtn" id="speakBtn">Say it out loud</button>
+          <button class="btn btn-line" id="bigBtn">Show in large text</button>
+        </div>
+        <p class="fine">If your browser has no voice for this language, another voice reads it.</p>
+      </div>
+    </div>
+    <div class="app-row">
+      <div>
+        <h3>The full app, inside this phone</h3>
+        <p>This is AIVIS itself, built for the browser. The phone camera works even without a key: the phone itself recognises about 80 kinds of things, such as people, cars and traffic lights. With your own Claude key (entered in Settings, kept only in your browser) the AI describes everything, reads text and answers questions.</p>
+        <a class="btn btn-line sm" href="/aivis/app/?lang=en" target="_blank" rel="noopener">Open in its own window ↗</a>
+        <p class="fine">📱 On iPhone: open the link in Safari, then Share → Add to Home Screen. AIVIS opens like an app.</p>
+      </div>
+      <div class="phone live" id="appPhone"><div class="phone-body"><div class="phone-screen">
+        <img src="/aivis/img/app/home-en.webp" alt="" loading="lazy">
+        <button class="app-play" id="appPlay"><span aria-hidden="true">▶</span>Start the app</button>
+      </div><i class="island"></i><i class="sb"><b>9:41</b><u></u></i><i class="homebar"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="a11y" id="a11y" data-read>
+  <div class="wrap two">
+    <div>
+      <p class="kicker">Accessible inside</p>
+      <h2>The app itself is made for people who find it hard to see.</h2>
+      <ul class="checks"><li>High contrast: black background, yellow and white text</li><li>Three text sizes; the default is "Large"</li><li>Every button is labelled for TalkBack</li><li>Buttons at least 64 pixels tall</li><li>Vibration for buttons and warnings</li><li>Uzbek, Russian and English</li></ul>
+    </div>
+    <div class="compare-wrap">
+      <div class="compare" id="compare" style="--x:50%">
+        <div class="phone cmp-a"><div class="phone-body"><div class="phone-screen"><img src="/aivis/img/app/describe-en.webp" alt="" loading="lazy" width="780" height="1824"></div><i class="island"></i><i class="sb"><b>9:41</b><u></u></i><i class="homebar"></i></div></div>
+        <div class="cmp-b"><div class="phone "><div class="phone-body"><div class="phone-screen"><img src="/aivis/img/app/describe-en-hc.webp" alt="" loading="lazy" width="780" height="1824"></div><i class="island"></i><i class="sb"><b>9:41</b><u></u></i><i class="homebar"></i></div></div></div>
+        <div class="cmp-line" aria-hidden="true"><span>⇆</span></div>
+        <input type="range" min="0" max="100" value="50" id="cmpRange" aria-label="Drag the line: normal mode and high contrast">
+      </div>
+      <p class="fine center">Drag the line: normal mode and high contrast</p>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how" data-read>
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>Plainly: what goes where.</h2>
+    <div class="how-grid">
+      <div class="card"><span class="num">01</span><h3>Seeing: Claude</h3><p>The camera picture taken when you press the button (720p) is sent to Anthropic's Claude model. The answer comes back as short sentences made to be spoken.</p></div>
+      <div class="card"><span class="num">02</span><h3>Your own key</h3><p>The app works with a Claude API key. The key is stored only on the phone. Each answer costs a little money. You can choose the model: Claude Opus 5.5 (smartest), Sonnet 5.5 or Haiku 5.5 (cheaper).</p></div>
+      <div class="card"><span class="num">03</span><h3>Speech and voice: the phone's</h3><p>The phone's own service (usually Google) turns speech into text. The phone's voice reads the answers. For Uzbek, a voice such as RHVoice may be needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="status" id="status" data-read>
+  <div class="wrap">
+    <p class="kicker">Project status</p>
+    <h2>The honest part</h2>
+    <p class="lead">AIVIS is a prototype. What is ready, what is in testing, and what is not there yet:</p>
+    <div class="st-grid">
+      <div class="st ok"><h3><i aria-hidden="true">✓</i>Ready</h3><ul><li>Android app: 7 modes, 3 languages, history, settings</li><li>Connection to Claude, with errors explained in plain words</li><li>54 automated tests: every screen in 3 languages, with high contrast and extra-large text</li></ul></div>
+      <div class="st test"><h3><i aria-hidden="true">◐</i>In testing</h3><ul><li>Not yet tested on a real phone</li><li>No request with a real key has been sent to Claude yet</li><li>Uzbek speech recognition and the Uzbek voice depend on the phone</li></ul></div>
+      <div class="st no"><h3><i aria-hidden="true">○</i>Not yet</h3><ul><li>Sign language (planned)</li><li>Not in Google Play or the App Store (for iPhone there is a web version for now)</li><li>Vision modes without internet; free use without a key</li></ul></div>
+    </div>
+    <div class="numbers">
+      <div><b>7</b><span>modes</span></div><div><b>3</b><span>languages</span></div><div><b>12</b><span>ready phrases</span></div><div><b>3</b><span>text sizes</span></div><div><b>54</b><span>automated tests</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="downloads" id="downloads" data-read>
+  <div class="wrap two">
+    <div>
+      <p class="kicker">Download</p>
+      <h2>Download the presentation</h2>
+      <p class="lead">The whole project in 12 slides, in three languages.</p>
+      <div class="dl-list">
+        <div class="dl main"><b>English</b>
+          <a class="btn btn-main sm" href="/aivis/downloads/aivis-en.pdf" download>⬇ Full PDF</a>
+          <a class="btn btn-line sm" href="/aivis/downloads/aivis-en-light.pdf" download>⬇ Light PDF (under 5 MB)</a></div>
+        <div class="dl"><b>O'zbek</b>
+          <a class="btn btn-line sm" href="/aivis/downloads/aivis-uz.pdf" download>⬇ Full PDF</a>
+          <a class="btn btn-line sm" href="/aivis/downloads/aivis-uz-light.pdf" download>⬇ Light PDF (under 5 MB)</a></div>
+        <div class="dl"><b>Русский</b>
+          <a class="btn btn-line sm" href="/aivis/downloads/aivis-ru.pdf" download>⬇ Full PDF</a>
+          <a class="btn btn-line sm" href="/aivis/downloads/aivis-ru-light.pdf" download>⬇ Light PDF (under 5 MB)</a></div>
+      </div>
+      
+    </div>
+    <a class="deck-thumb" href="/aivis/downloads/aivis-en.pdf" target="_blank" rel="noopener"><img src="/aivis/img/deck-en.jpg" alt="Download the presentation" loading="lazy"></a>
+  </div>
+</section>
+
+<section class="final" id="final" data-read>
+  <div class="final-in">
+    <span class="logo-eye big" aria-hidden="true"><i></i></span>
+    <h2>Independence starts with small everyday things.</h2>
+    <p class="lead">Reading a medicine box. Talking to a shopkeeper. Walking down the street safely.</p>
+    <a class="btn btn-main" href="#try">Try it in your browser</a>
+    
+  </div>
+</section>
+</main>
+
+<footer class="foot"><span>AIVIS · 2026</span><span>The people in the photos were made with AI. The app screens are real; the answers on them are examples.</span></footer>
+<div class="bigtext" id="bigText" hidden tabindex="-1"><p></p></div>
+<script>window.AV={"lang":"en","base":"/aivis/","t":{"eyes_btn":"Close my eyes","eyes_open":"Open my eyes","hear_start":"Start listening","hear_stop":"Stop","hear_nosupport":"This browser has no speech recognition. Use Chrome or Edge.","walk_rate":"{n} pictures a minute","walk_rate_live":"Live: about 15–20 pictures a minute","walk_feel_off":"This device cannot vibrate","tb_listen":"Read this page aloud","tb_stop":"Stop"},"scenes":{"bazaar":"In front of you is a spice stall. Closest to you are bowls of nuts and dried fruit, with a pile of yellow spice on the left. A smiling woman is standing behind the stall.","label":"The box says, in Uzbek: \"Paratsetamol 500 mg, 20 ta tabletka.\" That is paracetamol 500 mg, 20 tablets: adults take one tablet three times a day. Usable until December 2027.","table":"In front of you is a table. On it is a dark blue teapot with a white flower pattern and tea bowls with the same pattern. The bowls are at the edge nearest to you.","street":"On your left, one step away: a lamp post. After it the path goes straight on."},"speechLang":"en-US"};</script>
+<script src="/aivis/app.js" defer></script>
+</body>
+</html>
