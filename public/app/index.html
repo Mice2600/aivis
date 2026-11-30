@@ -28,6 +28,8 @@
     (function(){try{var q=new URLSearchParams(location.search);if(q.get('lang')&&!localStorage.getItem('flutter.lang'))localStorage.setItem('flutter.lang',JSON.stringify(q.get('lang')))}catch(e){}})();
     window.addEventListener('flutter-first-frame',function(){var b=document.getElementById('boot');b.style.opacity=0;setTimeout(function(){b.remove()},450)});
   </script>
+  <!-- the no-key eye: recognises things in the camera picture inside the browser (loads its model only when needed) -->
+  <script src="aivis_eye.js"></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
